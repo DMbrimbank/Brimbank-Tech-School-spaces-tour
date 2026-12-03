@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's On | Brimbank Tech School</title>
+<meta name="robots" content="noindex">
+<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f5f5fb}</style>
+</head>
+<body>
+<!--
+  Brimbank Tech School - What's On / Partner Board (post-it wall)
+  Odoo: Website editor > drag an "Embed Code" block onto the page > paste this whole file.
+  To add or change a note, edit the NOTES list near the bottom (or ask Claude to).
+-->
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { padding: 0; margin: 0; max-width: none !important; }
+.bts-pb {
+  --pb-ink: #1d2340;
+  --pb-muted: #555c78;
+  --pb-accent: #2b45d4;
+  --pb-bg: #f5f5fb;
+  --pb-yellow: #fff1a6;
+  --pb-pink: #ffd3e1;
+  --pb-blue: #cfe0ff;
+  --pb-green: #d4f2cf;
+  --pb-orange: #ffdcb8;
+  background: var(--pb-bg);
+  color: var(--pb-ink);
+  padding: 40px 16px 56px;
+  font-family: inherit;
+}
+.bts-pb * { box-sizing: border-box; }
+.bts-pb .pb-inner { max-width: 1140px; margin: 0 auto; }
+.bts-pb .pb-head { text-align: center; margin-bottom: 22px; }
+.bts-pb .pb-head h2 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 42px); font-weight: 800; color: var(--pb-ink); }
+.bts-pb .pb-head p { margin: 0 auto; max-width: 640px; color: var(--pb-muted); font-size: 17px; line-height: 1.5; }
+
+.bts-pb .pb-tools { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin: 0 0 30px; }
+.bts-pb .pb-chip {
+  border: 2px solid var(--pb-accent);
+  background: #fff;
+  color: var(--pb-accent);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.bts-pb .pb-chip[aria-pressed="true"] { background: var(--pb-accent); color: #fff; }
+.bts-pb .pb-search {
+  flex: 1 1 220px;
+  max-width: 300px;
+  border: 2px solid #d6d9f0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 15px;
+  background: #fff;
+  color: var(--pb-ink);
+}
+.bts-pb .pb-chip:focus-visible, .bts-pb .pb-search:focus, .bts-pb a:focus-visible, .bts-pb button:focus-visible { outline: 3px solid #1f2f8f; outline-offset: 2px; }
+
+.bts-pb .pb-month {
+  margin: 34px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--pb-ink);
+}
+.bts-pb .pb-month::after { content: ""; flex: 1; height: 2px; background: #dfe1f2; }
+.bts-pb .pb-month:first-child { margin-top: 0; }
+
+.bts-pb .pb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 30px 24px; }
+.bts-pb .pb-note {
+  position: relative;
+  padding: 30px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 190px;
+  box-shadow: 0 10px 18px -8px rgba(29, 35, 64, .35), 0 2px 3px rgba(29, 35, 64, .12);
+  transform: rotate(var(--pb-tilt, 0deg));
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.bts-pb .pb-note:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 16px 26px -10px rgba(29, 35, 64, .4); }
+.bts-pb .pb-note::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 84px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 255, 255, .6);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+}
+.bts-pb .pb-yellow { background: var(--pb-yellow); }
+.bts-pb .pb-pink { background: var(--pb-pink); }
+.bts-pb .pb-blue { background: var(--pb-blue); }
+.bts-pb .pb-green { background: var(--pb-green); }
+.bts-pb .pb-orange { background: var(--pb-orange); }
+
+.bts-pb .pb-tag {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #1f2f8f;
+  background: rgba(255, 255, 255, .7);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+.bts-pb .pb-note h3 { margin: 2px 0 0; font-size: 20px; line-height: 1.2; font-weight: 800; color: var(--pb-ink); }
+.bts-pb .pb-by { font-size: 14px; color: var(--pb-muted); font-weight: 600; }
+.bts-pb .pb-when { font-family: "Caveat", cursive; font-size: 23px; color: #1f2f8f; line-height: 1.1; }
+.bts-pb .pb-tbc { font-size: 13px; font-weight: 700; color: #8a4b00; }
+.bts-pb .pb-where { font-size: 14px; color: var(--pb-muted); }
+.bts-pb .pb-desc { font-size: 15px; line-height: 1.45; margin: 2px 0 0; color: var(--pb-ink); }
+
+.bts-pb .pb-flyer {
+  display: block;
+  width: 100%;
+  margin: 4px 0 2px;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  cursor: zoom-in;
+  box-shadow: 0 1px 3px rgba(29, 35, 64, .2);
+}
+.bts-pb .pb-flyer img { display: block; width: 100%; height: 160px; object-fit: cover; object-position: top; }
+.bts-pb .pb-flyer span { display: block; font-size: 13px; font-weight: 600; color: #1f2f8f; padding: 6px 8px; text-align: left; }
+
+.bts-pb a.pb-cta.pb-cta {
+  margin-top: auto;
+  align-self: flex-start;
+  color: var(--pb-accent) !important;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none !important;
+  border-bottom: 2px solid currentColor;
+  padding-top: 8px;
+}
+.bts-pb .pb-empty { text-align: center; color: var(--pb-muted); font-size: 17px; padding: 40px 10px; }
+
+.bts-pb-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(18, 22, 48, .88);
+  display: none;
+  overflow-y: auto;
+  padding: 60px 16px 30px;
+  text-align: center;
+}
+.bts-pb-lb.open { display: block; }
+.bts-pb-lb img { display: block; max-width: min(760px, 100%); width: 100%; margin: 0 auto 18px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); }
+.bts-pb-lb button {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  border: 0;
+  border-radius: 999px;
+  width: 42px;
+  height: 42px;
+  font-size: 24px;
+  line-height: 1;
+  background: #fff;
+  color: #1d2340;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .bts-pb { padding: 28px 16px 40px; }
+  .bts-pb .pb-grid { grid-template-columns: 1fr; gap: 28px; }
+  .bts-pb .pb-note { min-height: 0; }
+  .bts-pb .pb-chip { font-size: 14px; padding: 6px 13px; }
+  .bts-pb .pb-search { max-width: none; flex-basis: 100%; }
+  .bts-pb .pb-month { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bts-pb .pb-note, .bts-pb .pb-note:hover { transition: none; transform: none; }
+}
+</style>
+
+<div class="bts-pb">
+  <div class="pb-inner">
+    <div class="pb-head">
+      <h2>What's On</h2>
+      <p>Upcoming Brimbank Tech School events and programs from our partners. Tap "Find out more" to send us a quick enquiry.</p>
+    </div>
+    <div class="pb-tools" id="btsPbTools" role="toolbar" aria-label="Filter events"></div>
+    <div id="btsPbBoard" aria-live="polite"></div>
+  </div>
+</div>
+<div class="bts-pb-lb" id="btsPbLb" role="dialog" aria-modal="true" aria-label="Flyer">
+  <button type="button" id="btsPbLbClose" aria-label="Close flyer">×</button>
+  <div id="btsPbLbImgs"></div>
+</div>
+
+<script>
+(function () {
+  /* ===== Settings ===== */
+  var ENQUIRY_EMAIL = "brimbank.tech@vu.edu.au";
+  var FLYERS = "flyers/";
+
+  /* ===== Notes =====
+     t: title   c: category   s: start date   e: end date (optional)
+     m: month (YYYY-MM) for notes without a firm date   tbc: text shown when the date isn't confirmed
+     time, loc, d: description, by: partner name
+     link: partner's own link (otherwise "Find out more" emails us)   flyer: image file(s) in /flyers/   pin: true to show first */
+  var NOTES = [
+    { t: "Introduction to AI: Teacher PD", c: "Teachers", s: "2026-12-11", time: "8:30am – 3:00pm", loc: "Brimbank Tech School, VU Sunshine",
+      by: "Tech Futures Australia · National AI in Schools Program",
+      d: "A free, hands-on day for Year 7 and 8 Digital Technologies teachers to start teaching AI literacy, with classroom-ready lessons and resources. Catering provided.",
+      flyer: ["nais-intro-to-ai-teacher-pd.jpg", "nais-intro-to-ai-teacher-pd-p2.jpg"], pin: true },
+    { t: "Neighbourhood Frequencies", c: "Partner programs", m: "2027-01", tbc: "January 2027 cohort", loc: "SYN 90.7fm",
+      by: "Culture Spring x SYN",
+      d: "An 8-week program where multicultural young people aged 12–26 go live to air on SYN 90.7fm. Training in show planning, music curation, content creation, media law and studio production. No experience needed.",
+      link: "https://forms.cloud.microsoft/pages/responsepage.aspx?id=dSJPRy_7Jkuldg19leqIrAyv4_Pkx7BPm4NTdWdQ5W1UMUY2T1lFN1A4TzA0UUxRQ0JBSFM0V0lPSi4u&route=shorturl",
+      flyer: ["neighbourhood-frequencies.jpg"] },
+
+    { t: "Genius", c: "Tech School", s: "2027-01-18" },
+    { t: "AI CoP", c: "Teachers", m: "2027-02", tbc: "Feb/Mar 2027 · date TBC" },
+    { t: "Raising a Child (in the Digital Age)", c: "Families", s: "2027-03-04" },
+    { t: "Unreal Summers", c: "Tech School", m: "2027-03", tbc: "5 days in March · dates TBC" },
+    { t: "Writers Fest", c: "Tech School", s: "2027-03-12" },
+    { t: "Drone Racing", c: "Tech School", s: "2027-03-24" },
+    { t: "Early SPARK", c: "Tech School", s: "2027-03-24" },
+    { t: "Swan CoP", c: "Teachers", s: "2027-03-29", e: "2027-04-02" },
+    { t: "SACCS", c: "Tech School", m: "2027-04", tbc: "Late April 2027 · date TBC" },
+    { t: "Teacher Industry Day", c: "Teachers", s: "2027-04-28" },
+    { t: "Challenge Jetson", c: "Tech School", s: "2027-05-07" },
+    { t: "Build + Bond", c: "Families", s: "2027-05-09", d: "Mother's Day" },
+    { t: "STEM CoP", c: "Teachers", s: "2027-05-21" },
+    { t: "AI CoP", c: "Teachers", m: "2027-05", tbc: "May 2027 · date TBC" },
+    { t: "Hackathon #1", c: "Tech School", s: "2027-06-03" },
+    { t: "Hackathon #2", c: "Tech School", s: "2027-06-10" },
+    { t: "Lifting the Veil 2.0", c: "Tech School", s: "2027-06-22" },
+    { t: "FLL Finals", c: "Tech School", m: "2027-07", tbc: "Mid July 2027 · date TBC" },
+    { t: "Unreal Winters", c: "Tech School", s: "2027-07-19", e: "2027-07-23" },
+    { t: "VR Worlds", c: "Tech School", s: "2027-07-19", e: "2027-07-23" },
+    { t: "STEM Conference", c: "Teachers", s: "2027-08-04", e: "2027-08-05" },
+    { t: "Teach on West", c: "Teachers", s: "2027-08-16", e: "2027-08-20" },
+    { t: "Swan CoP", c: "Teachers", s: "2027-08-23" },
+    { t: "AI CoP", c: "Teachers", m: "2027-08", tbc: "August 2027 · date TBC" },
+    { t: "Build + Bond", c: "Families", s: "2027-09-05", d: "Father's Day" },
+    { t: "FNAD", c: "Tech School", m: "2027-09", tbc: "September 2027 · date TBC" },
+    { t: "Game Launch at ACMI", c: "Tech School", s: "2027-10-05", e: "2027-10-09", loc: "ACMI" },
+    { t: "Riverthreads P2", c: "Tech School", s: "2027-10-07" },
+    { t: "AI CoP", c: "Teachers", s: "2027-10-15" },
+    { t: "Raising a Child (in the Digital Age)", c: "Families", m: "2027-11", tbc: "November 2027 · date TBC" },
+    { t: "Drone Racing", c: "Tech School", s: "2027-11-25", e: "2027-11-26" },
+    { t: "Esports Comp", c: "Tech School", s: "2027-12-03" },
+    { t: "NAIS Teacher Session", c: "Teachers", m: "2027-12", tbc: "Proposed 4 – 10 Dec 2027 · TBC" }
+  ];
+
+  /* ===== Board ===== */
+  var COLOUR = { "Tech School": "pb-yellow", "Teachers": "pb-blue", "Families": "pb-green", "Partner programs": "pb-pink" };
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var activeCat = "All";
+  var query = "";
+
+  function d8(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function fmt(d) {
+    return d.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function mailto(title) {
+    var subject = "Enquiry: " + title;
+    var body = "Hi Brimbank Tech School team,\n\n" +
+      "I am interested in " + title + ". Could you please send me more information?\n\n" +
+      "Name:\nSchool / organisation:\nPhone:\n\nThank you";
+    return "mailto:" + ENQUIRY_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  var notes = NOTES.map(function (n, i) {
+    var s = d8(n.s), e = d8(n.e) || s, monthKey;
+    if (s) {
+      monthKey = s.getFullYear() + "-" + ("0" + (s.getMonth() + 1)).slice(-2);
+    } else {
+      monthKey = n.m;
+      var p = n.m.split("-");
+      e = new Date(+p[0], +p[1], 0); // last day of that month
+    }
+    return { n: n, i: i, s: s, e: e, month: monthKey };
+  }).filter(function (x) {
+    return x.e >= today; // past events drop off automatically
+  }).sort(function (a, b) {
+    if (!!a.n.pin !== !!b.n.pin) return a.n.pin ? -1 : 1;
+    if (a.month !== b.month) return a.month < b.month ? -1 : 1;
+    var as = a.s ? a.s.getTime() : Infinity, bs = b.s ? b.s.getTime() : Infinity;
+    return as - bs || a.i - b.i;
+  });
+
+  var tools = document.getElementById("btsPbTools");
+  var board = document.getElementById("btsPbBoard");
+
+  function renderTools() {
+    var cats = ["All"];
+    ["Tech School", "Teachers", "Families", "Partner programs"].forEach(function (c) {
+      if (notes.some(function (x) { return x.n.c === c; })) cats.push(c);
+    });
+    tools.innerHTML = "";
+    cats.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pb-chip";
+      b.textContent = c;
+      b.setAttribute("aria-pressed", c === activeCat ? "true" : "false");
+      b.onclick = function () { activeCat = c; renderTools(); renderBoard(); };
+      tools.appendChild(b);
+    });
+    var s = document.createElement("input");
+    s.type = "search";
+    s.className = "pb-search";
+    s.placeholder = "Search events";
+    s.setAttribute("aria-label", "Search events");
+    s.value = query;
+    s.oninput = function () { query = s.value.toLowerCase(); renderBoard(); };
+    tools.appendChild(s);
+  }
+
+  function noteHtml(x, k) {
+    var n = x.n;
+    var colour = n.flyer ? "pb-orange" : (COLOUR[n.c] || "pb-yellow");
+    if (n.c === "Partner programs") colour = "pb-pink";
+    var when = "";
+    if (x.s) {
+      when = fmt(x.s);
+      if (n.e && x.e.getTime() !== x.s.getTime()) when += " – " + fmt(x.e);
+    }
+    var tilt = [-1.6, 1.2, -0.6, 1.8, -1.1, 0.7][k % 6];
+    var cta = n.link
+      ? '<a class="pb-cta" href="' + esc(n.link) + '" target="_blank" rel="noopener">Register / find out more →</a>'
+      : '<a class="pb-cta" href="' + esc(mailto(n.t)) + '">Find out more →</a>';
+    var flyer = "";
+    if (n.flyer) {
+      flyer = '<button type="button" class="pb-flyer" data-imgs="' + esc(n.flyer.join("|")) + '" data-title="' + esc(n.t) + '">' +
+        '<img src="' + esc(FLYERS + n.flyer[0]) + '" alt="" loading="lazy"><span>View flyer ⤢</span></button>';
+    }
+    return '<article class="pb-note ' + colour + '" style="--pb-tilt:' + tilt + 'deg">' +
+      '<span class="pb-tag">' + esc(n.c) + "</span>" +
+      "<h3>" + esc(n.t) + "</h3>" +
+      (n.by ? '<div class="pb-by">' + esc(n.by) + "</div>" : "") +
+      (when ? '<div class="pb-when">' + esc(when) + "</div>" : "") +
+      (n.tbc ? '<div class="pb-tbc">' + esc(n.tbc) + "</div>" : "") +
+      (n.time ? '<div class="pb-where">🕗 ' + esc(n.time) + "</div>" : "") +
+      (n.loc ? '<div class="pb-where">📍 ' + esc(n.loc) + "</div>" : "") +
+      flyer +
+      (n.d ? '<p class="pb-desc">' + esc(n.d) + "</p>" : "") +
+      cta + "</article>";
+  }
+
+  function renderBoard() {
+    var list = notes.filter(function (x) {
+      if (activeCat !== "All" && x.n.c !== activeCat) return false;
+      if (!query) return true;
+      return (x.n.t + " " + (x.n.by || "") + " " + (x.n.d || "") + " " + (x.n.loc || "")).toLowerCase().indexOf(query) > -1;
+    });
+    if (!list.length) {
+      board.innerHTML = '<p class="pb-empty">' + (notes.length ? "Nothing matches that search." : "No upcoming events right now. Check back soon!") + "</p>";
+      return;
+    }
+    var html = "", current = null, open = false, k = 0;
+    list.forEach(function (x) {
+      var label = x.n.pin ? "Coming up next" : MONTHS[+x.month.split("-")[1] - 1] + " " + x.month.split("-")[0];
+      if (label !== current) {
+        if (open) html += "</div>";
+        html += '<h3 class="pb-month">' + esc(label) + '</h3><div class="pb-grid">';
+        current = label;
+        open = true;
+      }
+      html += noteHtml(x, k++);
+    });
+    if (open) html += "</div>";
+    board.innerHTML = html;
+  }
+
+  /* Flyer viewer */
+  var lb = document.getElementById("btsPbLb");
+  var lbImgs = document.getElementById("btsPbLbImgs");
+  var lbClose = document.getElementById("btsPbLbClose");
+  var lastFocus = null;
+  if (lb.parentNode !== document.body) document.body.appendChild(lb); // keep the overlay above Odoo's layout
+  function closeLb() {
+    lb.classList.remove("open");
+    lbImgs.innerHTML = "";
+    document.documentElement.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  board.addEventListener("click", function (e) {
+    var b = e.target.closest(".pb-flyer");
+    if (!b) return;
+    lastFocus = b;
+    var title = b.getAttribute("data-title");
+    lbImgs.innerHTML = b.getAttribute("data-imgs").split("|").map(function (f, i) {
+      return '<img src="' + esc(FLYERS + f) + '" alt="' + esc(title + " flyer, page " + (i + 1)) + '">';
+    }).join("");
+    lb.classList.add("open");
+    document.documentElement.style.overflow = "hidden";
+    lbClose.focus();
+  });
+  lbClose.onclick = closeLb;
+  lb.addEventListener("click", function (e) { if (e.target === lb || e.target === lbImgs) closeLb(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
+
+  renderTools();
+  renderBoard();
+})();
+</script>
+
+</body>
+</html>
