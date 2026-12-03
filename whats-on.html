@@ -208,7 +208,7 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
 (function () {
   /* ===== Settings ===== */
   var ENQUIRY_EMAIL = "brimbank.tech@vu.edu.au";
-  var FLYERS = "flyers/";
+  var FLYERS = "https://dmbrimbank.github.io/Brimbank-Tech-School-spaces-tour/flyers/";
 
   /* ===== Notes =====
      t: title   c: category   s: start date   e: end date (optional)
@@ -404,9 +404,14 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
     document.documentElement.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   }
+  var EMBEDDED = window.self !== window.top; // shown inside another site's iframe
   board.addEventListener("click", function (e) {
     var b = e.target.closest(".pb-flyer");
     if (!b) return;
+    if (EMBEDDED) { // an overlay inside a tall iframe can sit off-screen, so open the flyer in a new tab
+      window.open(FLYERS + b.getAttribute("data-imgs").split("|")[0], "_blank", "noopener");
+      return;
+    }
     lastFocus = b;
     var title = b.getAttribute("data-title");
     lbImgs.innerHTML = b.getAttribute("data-imgs").split("|").map(function (f, i) {
@@ -422,6 +427,17 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
 
   renderTools();
   renderBoard();
+
+  // Inside an iframe: tell the host page our height so it can size the frame (no inner scrollbar)
+  if (EMBEDDED) {
+    var root = document.querySelector(".bts-pb");
+    var sendHeight = function () {
+      window.parent.postMessage({ type: "btsWhatsOnHeight", h: Math.ceil(root.getBoundingClientRect().height) }, "*");
+    };
+    if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(root);
+    window.addEventListener("load", sendHeight);
+    sendHeight();
+  }
 })();
 </script>
 
