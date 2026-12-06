@@ -21,7 +21,7 @@ Free photos from Unsplash (Unsplash License: free to use, no permission needed),
 - saccss-esports.jpg: https://unsplash.com/photos/f69QNI9zulg
 - esports.jpg: https://unsplash.com/photos/lfQyS-TnqEg
 - teacher-industry-day.jpg: https://unsplash.com/photos/bIltCMXIwRE
-- challenge-jetson.jpg: Unitree G1 at UAV Expo 2024, by Sayanesy, CC0 (public domain): https://commons.wikimedia.org/wiki/File:Unitree_G1.jpg
+- challenge-jetson.jpg: Brimbank Tech School's own photo of its Unitree G1 robot (supplied by the school)
 - build-bond-may.jpg: https://unsplash.com/photos/5SbwcZ0ZaSE
 - build-bond-sep.jpg: https://unsplash.com/photos/yXwSrP76wpE
 - stem-cop.jpg: https://unsplash.com/photos/5EKw8Z7CgE4
