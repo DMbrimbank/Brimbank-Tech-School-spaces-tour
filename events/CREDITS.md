@@ -1,6 +1,6 @@
 # Event image credits
 
-Free photos from Unsplash (Unsplash License: free to use, no permission needed). Placeholders until official event posters are supplied.
+Free photos from Unsplash (Unsplash License: free to use, no permission needed), except where noted. Placeholders until official event posters are supplied.
 
 - genius.jpg: https://unsplash.com/photos/wusOJ-2uY6w
 - ai-cop-feb.jpg: https://unsplash.com/photos/ukDFRP2RNA0
@@ -21,7 +21,7 @@ Free photos from Unsplash (Unsplash License: free to use, no permission needed).
 - saccss-esports.jpg: https://unsplash.com/photos/f69QNI9zulg
 - esports.jpg: https://unsplash.com/photos/lfQyS-TnqEg
 - teacher-industry-day.jpg: https://unsplash.com/photos/bIltCMXIwRE
-- challenge-jetson.jpg: https://unsplash.com/photos/2EJCSULRwC8
+- challenge-jetson.jpg: Unitree G1 at UAV Expo 2024, by Sayanesy, CC0 (public domain): https://commons.wikimedia.org/wiki/File:Unitree_G1.jpg
 - build-bond-may.jpg: https://unsplash.com/photos/5SbwcZ0ZaSE
 - build-bond-sep.jpg: https://unsplash.com/photos/yXwSrP76wpE
 - stem-cop.jpg: https://unsplash.com/photos/5EKw8Z7CgE4
