@@ -117,6 +117,7 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
   border-radius: 4px;
   padding: 3px 8px;
 }
+.bts-pb .pb-note h3, .bts-pb .pb-detail h3 { overflow-wrap: break-word; }
 .bts-pb .pb-note h3 { margin: 2px 0 0; font-size: 20px; line-height: 1.2; font-weight: 800; color: var(--pb-ink); }
 .bts-pb .pb-by { font-size: 14px; color: var(--pb-muted); font-weight: 600; }
 .bts-pb .pb-when { font-family: "Caveat", cursive; font-size: 23px; color: #1f2f8f; line-height: 1.1; }
@@ -124,29 +125,111 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
 .bts-pb .pb-where { font-size: 14px; color: var(--pb-muted); }
 .bts-pb .pb-desc { font-size: 15px; line-height: 1.45; margin: 2px 0 0; color: var(--pb-ink); }
 
-.bts-pb .pb-flyer {
+.bts-pb .pb-img {
   display: block;
   width: 100%;
-  margin: 4px 0 2px;
+  aspect-ratio: 16 / 9;
+  margin: 6px 0 2px;
   padding: 0;
   border: 0;
+  overflow: hidden;
   background: #fff;
-  cursor: zoom-in;
+  border-radius: 3px;
   box-shadow: 0 1px 3px rgba(29, 35, 64, .2);
 }
-.bts-pb .pb-flyer img { display: block; width: 100%; height: 160px; object-fit: cover; object-position: top; }
-.bts-pb .pb-flyer span { display: block; font-size: 13px; font-weight: 600; color: #1f2f8f; padding: 6px 8px; text-align: left; }
+.bts-pb button.pb-img { cursor: zoom-in; }
+.bts-pb .pb-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.bts-pb .pb-img-flyer img { object-position: top; }
+.bts-pb .pb-flyer-link {
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f2f8f;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
-.bts-pb a.pb-cta.pb-cta {
+.bts-pb .pb-cta.pb-cta {
   margin-top: auto;
   align-self: flex-start;
+  color: var(--pb-accent) !important;
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none !important;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0;
+  padding: 8px 0 0;
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+.bts-pb .pb-inner { position: relative; }
+.bts-pb .pb-detail-wrap { position: absolute; inset: 0; z-index: 20; background: rgba(245, 245, 251, .82); }
+.bts-pb .pb-detail {
+  position: absolute;
+  left: 50%;
+  width: min(620px, 100%);
+  transform: translateX(-50%);
+  padding: 34px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 24px 50px -12px rgba(29, 35, 64, .45), 0 2px 4px rgba(29, 35, 64, .15);
+}
+.bts-pb .pb-detail::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 255, 255, .6);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+}
+.bts-pb .pb-detail h3 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; font-weight: 800; color: var(--pb-ink); outline: none; }
+.bts-pb .pb-detail .pb-img { margin: 0 0 6px; }
+.bts-pb .pb-detail-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .85);
+  color: var(--pb-ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+}
+.bts-pb .pb-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 6px 0 0; font-size: 15px; }
+.bts-pb .pb-facts dt { font-weight: 700; color: var(--pb-muted); }
+.bts-pb .pb-facts dd { margin: 0; color: var(--pb-ink); }
+.bts-pb .pb-soon { margin: 4px 0 0; font-style: italic; color: var(--pb-muted); font-size: 15px; }
+.bts-pb .pb-actions { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 8px; }
+.bts-pb a.pb-btn.pb-btn {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--pb-accent);
+  background: #fff;
   color: var(--pb-accent) !important;
   font-weight: 700;
   font-size: 15px;
   text-decoration: none !important;
-  border-bottom: 2px solid currentColor;
-  padding-top: 8px;
+  line-height: 1.2;
 }
+.bts-pb a.pb-btn.pb-btn-main { background: var(--pb-accent); color: #fff !important; }
 .bts-pb .pb-empty { text-align: center; color: var(--pb-muted); font-size: 17px; padding: 40px 10px; }
 
 .bts-pb-lb {
@@ -183,6 +266,10 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
   .bts-pb .pb-chip { font-size: 14px; padding: 6px 13px; }
   .bts-pb .pb-search { max-width: none; flex-basis: 100%; }
   .bts-pb .pb-month { font-size: 20px; }
+  .bts-pb .pb-detail { padding: 32px 16px 20px; }
+  .bts-pb .pb-detail h3 { font-size: 22px; }
+  .bts-pb .pb-facts { grid-template-columns: 1fr; gap: 0; }
+  .bts-pb .pb-facts dd { margin-bottom: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bts-pb .pb-note, .bts-pb .pb-note:hover { transition: none; transform: none; }
@@ -193,7 +280,7 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
   <div class="pb-inner">
     <div class="pb-head">
       <h2>What's On</h2>
-      <p>Upcoming Brimbank Tech School events and programs from our partners. Tap "Find out more" to send us a quick enquiry.</p>
+      <p>Upcoming Brimbank Tech School events and programs from our partners. Tap "Find out more" for details or to send us a quick enquiry.</p>
     </div>
     <div class="pb-tools" id="btsPbTools" role="toolbar" aria-label="Filter events"></div>
     <div id="btsPbBoard" aria-live="polite"></div>
@@ -208,57 +295,128 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
 (function () {
   /* ===== Settings ===== */
   var ENQUIRY_EMAIL = "brimbank.tech@vu.edu.au";
-  var FLYERS = "https://dmbrimbank.github.io/Brimbank-Tech-School-spaces-tour/flyers/";
+  var FLYERS = "flyers/";
+
+  var ART = FLYERS.replace(/flyers\/$/, "events/"); // placeholder illustrations
 
   /* ===== Notes =====
      t: title   c: category   s: start date   e: end date (optional)
      m: month (YYYY-MM) for notes without a firm date   tbc: text shown when the date isn't confirmed
-     time, loc, d: description, by: partner name
-     link: partner's own link (otherwise "Find out more" emails us)   flyer: image file(s) in /flyers/   pin: true to show first */
+     d: short description   note: small extra line (e.g. "Mother's Day")   time, loc, by: partner name (only when confirmed)
+     img: placeholder illustration in /events/   alt: image description
+     officialImg: official event image in /flyers/ (replaces the illustration when added)
+     flyer: flyer/poster file(s) in /flyers/ (shown on the card, adds "View flyer ↗")
+     regUrl: registration link   infoUrl: external information link   (only real, confirmed links)
+     link: partner link the card button goes straight to (Neighbourhood Frequencies)
+     who: who it's for (only when confirmed)   status: e.g. "Date TBC"   pin: true to show first */
+  var AICOP = "A collaborative learning community bringing educators and industry together to explore artificial intelligence, emerging technologies and their practical applications in teaching and learning.";
+  var RAISING = "A practical and informative session helping parents and carers navigate the opportunities and challenges of raising children in an increasingly digital world, including online safety, wellbeing and technology.";
+  var SWAN = "A professional learning community connecting educators to share ideas, explore inclusive teaching approaches and strengthen collaboration across schools.";
+  var DRONE = "An exciting fusion of engineering, coding and competition. Students explore drone technology, develop technical skills and put their abilities to the test through hands-on racing challenges.";
+  var BUILD = "A hands-on STEM experience bringing families together through technology, creativity and collaborative challenges. Participants work together, solve problems and create shared experiences through engaging technology activities.";
+
   var NOTES = [
     { t: "Introduction to AI: Teacher PD", c: "Teachers", s: "2026-12-11", time: "8:30am – 3:00pm", loc: "Brimbank Tech School, VU Sunshine",
       by: "Tech Futures Australia · National AI in Schools Program",
       d: "A free, hands-on day for Year 7 and 8 Digital Technologies teachers to start teaching AI literacy, with classroom-ready lessons and resources. Catering provided.",
-      flyer: ["nais-intro-to-ai-teacher-pd.jpg", "nais-intro-to-ai-teacher-pd-p2.jpg"], pin: true },
+      who: "Year 7 and 8 Digital Technologies teachers",
+      flyer: ["nais-intro-to-ai-teacher-pd.jpg", "nais-intro-to-ai-teacher-pd-p2.jpg"], alt: "Introduction to AI Teacher PD flyer", pin: true },
     { t: "Neighbourhood Frequencies", c: "Partner programs", m: "2027-01", tbc: "January 2027 cohort", loc: "SYN 90.7fm",
       by: "Culture Spring x SYN",
       d: "An 8-week program where multicultural young people aged 12–26 go live to air on SYN 90.7fm. Training in show planning, music curation, content creation, media law and studio production. No experience needed.",
       link: "https://forms.cloud.microsoft/pages/responsepage.aspx?id=dSJPRy_7Jkuldg19leqIrAyv4_Pkx7BPm4NTdWdQ5W1UMUY2T1lFN1A4TzA0UUxRQ0JBSFM0V0lPSi4u&route=shorturl",
-      flyer: ["neighbourhood-frequencies.jpg"] },
+      flyer: ["neighbourhood-frequencies.jpg"], alt: "Neighbourhood Frequencies flyer" },
 
-    { t: "Genius", c: "Tech School", s: "2027-01-18" },
-    { t: "AI CoP", c: "Teachers", m: "2027-02", tbc: "Feb/Mar 2027 · date TBC" },
-    { t: "Raising a Child (in the Digital Age)", c: "Families", s: "2027-03-04" },
-    { t: "Unreal Summers", c: "Tech School", m: "2027-03", tbc: "5 days in March · dates TBC" },
-    { t: "Writers Fest", c: "Tech School", s: "2027-03-12" },
-    { t: "Drone Racing", c: "Tech School", s: "2027-03-24" },
-    { t: "Early SPARK", c: "Tech School", s: "2027-03-24" },
-    { t: "Swan CoP", c: "Teachers", s: "2027-03-29", e: "2027-04-02" },
-    { t: "SACCS", c: "Tech School", m: "2027-04", tbc: "Late April 2027 · date TBC" },
-    { t: "Teacher Industry Day", c: "Teachers", s: "2027-04-28" },
-    { t: "Challenge Jetson", c: "Tech School", s: "2027-05-07" },
-    { t: "Build + Bond", c: "Families", s: "2027-05-09", d: "Mother's Day" },
-    { t: "STEM CoP", c: "Teachers", s: "2027-05-21" },
-    { t: "AI CoP", c: "Teachers", m: "2027-05", tbc: "May 2027 · date TBC" },
-    { t: "Hackathon #1", c: "Tech School", s: "2027-06-03" },
-    { t: "Hackathon #2", c: "Tech School", s: "2027-06-10" },
-    { t: "Lifting the Veil 2.0", c: "Tech School", s: "2027-06-22" },
-    { t: "FLL Finals", c: "Tech School", m: "2027-07", tbc: "Mid July 2027 · date TBC" },
-    { t: "Unreal Winters", c: "Tech School", s: "2027-07-19", e: "2027-07-23" },
-    { t: "VR Worlds", c: "Tech School", s: "2027-07-19", e: "2027-07-23" },
-    { t: "STEM Conference", c: "Teachers", s: "2027-08-04", e: "2027-08-05" },
-    { t: "Teach on West", c: "Teachers", s: "2027-08-16", e: "2027-08-20" },
-    { t: "Swan CoP", c: "Teachers", s: "2027-08-23" },
-    { t: "AI CoP", c: "Teachers", m: "2027-08", tbc: "August 2027 · date TBC" },
-    { t: "Build + Bond", c: "Families", s: "2027-09-05", d: "Father's Day" },
-    { t: "FNAD", c: "Tech School", m: "2027-09", tbc: "September 2027 · date TBC" },
-    { t: "Game Launch at ACMI", c: "Tech School", s: "2027-10-05", e: "2027-10-09", loc: "ACMI" },
-    { t: "Riverthreads P2", c: "Tech School", s: "2027-10-07" },
-    { t: "AI CoP", c: "Teachers", s: "2027-10-15" },
-    { t: "Raising a Child (in the Digital Age)", c: "Families", m: "2027-11", tbc: "November 2027 · date TBC" },
-    { t: "Drone Racing", c: "Tech School", s: "2027-11-25", e: "2027-11-26" },
-    { t: "Esports Comp", c: "Tech School", s: "2027-12-03" },
-    { t: "NAIS Teacher Session", c: "Teachers", m: "2027-12", tbc: "Proposed 4 – 10 Dec 2027 · TBC" }
+    { t: "Genius", c: "Tech School", s: "2027-01-18", img: "genius.svg",
+      alt: "Illustration of students prototyping an idea under a lightbulb",
+      d: "An immersive innovation experience where students tackle real-world challenges, develop creative solutions and bring their ideas to life through design thinking, prototyping and industry mentoring." },
+    { t: "AI Community of Practice", c: "Teachers", m: "2027-02", tbc: "Feb/Mar 2027 · date TBC", img: "ai-cop-feb.svg",
+      alt: "Illustration of educators connected around an AI network", d: AICOP },
+    { t: "Raising a Child in the Digital Age", c: "Families", s: "2027-03-04", img: "raising-mar.svg",
+      alt: "Illustration of a parent and child beside a tablet with a safety shield", d: RAISING },
+    { t: "Unreal Summers", c: "Tech School", m: "2027-03", tbc: "5 days in March · dates TBC", img: "unreal-summers.svg",
+      alt: "Illustration of a 3D game landscape at sunset beside a laptop",
+      d: "Step inside the world of game development. Students explore Unreal Engine, 3D environments, interactive storytelling and game design while creating their own digital experiences." },
+    { t: "Girls in Engineering", c: "Tech School", m: "2027-03", tbc: "March 2027 · date TBC", img: "girls-engineering.svg",
+      alt: "Illustration of a young woman in a hard hat with gears and a bridge",
+      d: "An inspiring hands-on experience encouraging girls and young women to explore engineering through creative challenges, emerging technologies and connections with industry professionals." },
+    { t: "Writers Fest", c: "Tech School", s: "2027-03-12", img: "writers-fest.svg",
+      alt: "Illustration of an open book whose pages turn into digital pixels",
+      d: "Where storytelling meets technology. Young creatives explore new ways to tell stories through digital media, interactive experiences, emerging technologies and creative expression." },
+    { t: "Drone Racing", c: "Tech School", s: "2027-03-24", img: "drone-racing-mar.svg",
+      alt: "Illustration of a drone flying through racing gates", d: DRONE },
+    { t: "Early SPARK", c: "Tech School", s: "2027-03-24", img: "early-spark.svg",
+      alt: "Illustration of a rocket, stars and building blocks",
+      d: "An introduction to the exciting world of STEM, designed to spark curiosity, creativity and problem-solving through playful, hands-on technology and engineering experiences." },
+    { t: "Swan Community of Practice", c: "Teachers", s: "2027-03-29", e: "2027-04-02", img: "swan-cop-mar.svg",
+      alt: "Illustration of educators sitting in a circle sharing ideas", d: SWAN },
+    { t: "SACCSS Game & Esports Competition", c: "Tech School", m: "2027-04", tbc: "Late April 2027 · date TBC", img: "saccss-esports.svg",
+      alt: "Illustration of a game controller, competition bracket and trophy",
+      d: "An annual gaming and esports competition bringing students together to compete, collaborate and showcase their skills in an exciting competitive gaming environment." },
+    { t: "Teacher Industry Day", c: "Teachers", s: "2027-04-28", img: "teacher-industry-day.svg",
+      alt: "Illustration of educators with a screen, gears and an industry building",
+      d: "Connecting educators with industry to explore emerging technologies, future careers and the skills shaping tomorrow's workforce. A day of collaboration, practical demonstrations and professional learning." },
+    { t: "Challenge Jetson", c: "Tech School", s: "2027-05-07", status: "TBC", img: "challenge-jetson.svg",
+      alt: "Illustration of a person facing a robot challenger with a question-mark scoreboard",
+      d: "Can you outperform Jetson? A fun and interactive challenge where participants go head-to-head with Jetson, our robotic challenger, to see whether technology can match human ability at a given task. The results might surprise you!" },
+    { t: "Build + Bond", c: "Families", s: "2027-05-09", note: "Mother's Day", img: "build-bond-may.svg",
+      alt: "Illustration of a parent and child building a project together", d: BUILD },
+    { t: "STEM Community of Practice", c: "Teachers", s: "2027-05-21", img: "stem-cop.svg",
+      alt: "Illustration of a science flask, gear and maths symbols with educators", d:
+      "A collaborative professional learning network for educators passionate about STEM education. Connect with fellow teachers, share innovative teaching approaches and explore new ways to bring science, technology, engineering and mathematics into the classroom." },
+    { t: "AI Community of Practice", c: "Teachers", m: "2027-05", tbc: "May 2027 · date TBC", img: "ai-cop-may.svg",
+      alt: "Illustration of educators connected around an AI network", d: AICOP },
+    { t: "Hackathon #1", c: "Tech School", s: "2027-06-03", img: "hackathon-1.svg",
+      alt: "Illustration of two laptops with code and a countdown clock",
+      d: "A fast-paced innovation challenge where students collaborate, solve problems and develop creative technology solutions. Teams combine technical skills, creativity and critical thinking to tackle challenges inspired by real-world problems." },
+    { t: "Hackathon #2", c: "Tech School", s: "2027-06-10", img: "hackathon-2.svg",
+      alt: "Illustration of puzzle pieces and students in front of a code screen",
+      d: "Another opportunity for students to put their problem-solving skills to the test. Working in teams, participants explore technology, develop innovative ideas and create solutions through a hands-on hackathon experience." },
+    { t: "Lifting the Veil 2.0", c: "Tech School", s: "2027-06-22", img: "lifting-the-veil.svg",
+      alt: "Illustration of stage curtains opening to reveal a glowing network",
+      d: "Explore the technologies transforming our world and the implications for education. Building on the original Lifting the Veil event, this professional learning experience examines artificial intelligence, emerging technologies and the relationship between humans and technology." },
+    { t: "FIRST LEGO League Finals", c: "Tech School", m: "2027-07", tbc: "Mid July 2027 · date TBC", status: "TBC", img: "fll-finals.svg",
+      alt: "Illustration of building bricks, a small wheeled robot and a trophy",
+      d: "A celebration of robotics, innovation and teamwork. Student teams put their engineering, coding and problem-solving skills to the test through LEGO robotics challenges, showcasing creativity, collaboration and technical thinking." },
+    { t: "Unreal Winters", c: "Tech School", s: "2027-07-19", e: "2027-07-23", img: "unreal-winters.svg",
+      alt: "Illustration of a snowy 3D game landscape at night beside a laptop",
+      d: "An immersive game-development experience where students explore Unreal Engine, build interactive environments and develop their skills in 3D design, game creation and digital storytelling." },
+    { t: "VR Worlds", c: "Tech School", s: "2027-07-19", e: "2027-07-23", img: "vr-worlds.svg",
+      alt: "Illustration of a VR headset beside an imagined planet and city",
+      d: "Imagine a world. Build it. Bring it to life. A creative school holiday program where students design and develop their own immersive 3D worlds, learning the fundamentals of virtual environments, interactive design and digital storytelling. The program will culminate in an opportunity to launch or showcase their creations." },
+    { t: "STEM Education & Industry Conference", c: "Teachers", s: "2027-08-04", e: "2027-08-05", img: "stem-conference.svg",
+      alt: "Illustration of a presenter on stage in front of an audience",
+      d: "Bringing educators, industry leaders and community partners together to explore the future of STEM education. Through inspiring conversations and practical collaboration, participants explore emerging technologies, workforce skills and opportunities to strengthen connections between schools and industry." },
+    { t: "Teach on West", c: "Teachers", s: "2027-08-16", e: "2027-08-20", img: "teach-on-west.svg",
+      alt: "Illustration of a teacher beside a chalkboard with a map pin",
+      d: "Supporting the next generation of educators through professional learning, collaboration and connections across Melbourne's west. An opportunity to explore contemporary teaching practice, build professional networks and strengthen pathways into the teaching profession." },
+    { t: "Swan Community of Practice", c: "Teachers", s: "2027-08-23", img: "swan-cop-aug.svg",
+      alt: "Illustration of educators sitting in a circle sharing ideas", d: SWAN },
+    { t: "AI Community of Practice", c: "Teachers", m: "2027-08", tbc: "August 2027 · date TBC", img: "ai-cop-aug.svg",
+      alt: "Illustration of educators connected around an AI network", d: AICOP },
+    { t: "Build + Bond", c: "Families", s: "2027-09-05", note: "Father's Day", img: "build-bond-sep.svg",
+      alt: "Illustration of a parent and child building a robot together", d: BUILD },
+    { t: "First Nations Aspirations Day (FNAD)", c: "Tech School", m: "2027-09", tbc: "September 2027 · date TBC", img: "fnad.svg",
+      alt: "Illustration of two students on a path towards a rising sun and graduation cap",
+      d: "A day celebrating First Nations students, aspirations, culture and future pathways. Connecting young people with opportunities, inspiration and conversations about education, careers and their future." },
+    { t: "Game Launch at ACMI", c: "Tech School", s: "2027-10-05", e: "2027-10-09", status: "Proposed showcase. Final arrangements TBC.", img: "game-launch.svg",
+      alt: "Illustration of a big screen showing a game world in front of an audience",
+      d: "A celebration of student creativity and game development. Students will have the opportunity to showcase digital worlds, interactive experiences and games developed through our Unreal programs." },
+    { t: "Riverthreads Phase 2", c: "Tech School", s: "2027-10-07", img: "riverthreads.svg",
+      alt: "Illustration of a river with reeds, sound waves and a camera",
+      d: "Exploring the connection between technology, environment and community through the Maribyrnong River. Building on the original Riverthreads project, students combine environmental observation, digital storytelling, sound, imagery and emerging technologies to explore the river in new ways." },
+    { t: "AI Community of Practice", c: "Teachers", s: "2027-10-15", img: "ai-cop-oct.svg",
+      alt: "Illustration of educators connected around an AI network", d: AICOP },
+    { t: "Raising a Child in the Digital Age", c: "Families", m: "2027-11", tbc: "November 2027 · date TBC", img: "raising-nov.svg",
+      alt: "Illustration of a parent and child beside a tablet with a safety shield", d: RAISING },
+    { t: "Drone Racing", c: "Tech School", s: "2027-11-25", e: "2027-11-26", img: "drone-racing-nov.svg",
+      alt: "Illustration of a drone racing through glowing gates at night", d: DRONE },
+    { t: "Esports Competition", c: "Tech School", s: "2027-12-03", img: "esports.svg",
+      alt: "Illustration of students with game controllers and a scoreboard",
+      d: "An exciting student esports experience combining competitive gaming, teamwork, strategy and digital skills. Students explore the world of esports while developing collaboration, communication and technology skills." },
+    { t: "NAIS Teacher Session", c: "Teachers", m: "2027-12", tbc: "Proposed 4 – 10 Dec 2027 · TBC", status: "Proposed dates", img: "nais-teacher-session.svg",
+      alt: "Illustration of a teacher presenting an AI diagram on a whiteboard",
+      d: "A professional learning opportunity supporting teachers to build their confidence and capability in artificial intelligence. Explore practical AI applications, emerging tools and approaches to integrating AI into teaching and learning." }
   ];
 
   /* ===== Board ===== */
@@ -310,6 +468,7 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
 
   var tools = document.getElementById("btsPbTools");
   var board = document.getElementById("btsPbBoard");
+  var inner = board.parentNode;
 
   function renderTools() {
     var cats = ["All"];
@@ -336,38 +495,114 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
     tools.appendChild(s);
   }
 
+  function colourOf(n) {
+    if (n.c === "Partner programs") return "pb-pink";
+    return n.flyer ? "pb-orange" : (COLOUR[n.c] || "pb-yellow");
+  }
+  function whenOf(x) {
+    if (!x.s) return "";
+    var w = fmt(x.s);
+    if (x.n.e && x.e.getTime() !== x.s.getTime()) w += " – " + fmt(x.e);
+    return w;
+  }
+  function imageOf(n) { // official image > flyer/poster > placeholder illustration
+    if (n.officialImg) return { src: FLYERS + n.officialImg, cls: "" };
+    if (n.flyer) return { src: FLYERS + n.flyer[0], cls: " pb-img-flyer" };
+    if (n.img) return { src: ART + n.img, cls: "" };
+    return null;
+  }
+  function statusOf(n) {
+    if (n.status) return n.status;
+    if (n.link || n.regUrl) return "Registrations open";
+    return n.s ? "Scheduled" : "Date TBC";
+  }
+  function datesHtml(x) {
+    var n = x.n, w = whenOf(x);
+    return (w ? '<div class="pb-when">' + esc(w) + "</div>" : "") +
+      (n.tbc ? '<div class="pb-tbc">' + esc(n.tbc) + "</div>" : "") +
+      (n.note ? '<div class="pb-where">' + esc(n.note) + "</div>" : "") +
+      (n.time ? '<div class="pb-where">🕗 ' + esc(n.time) + "</div>" : "") +
+      (n.loc ? '<div class="pb-where">📍 ' + esc(n.loc) + "</div>" : "");
+  }
+  function flyerBtn(n) {
+    return n.flyer ? '<button type="button" class="pb-flyer-link" data-imgs="' + esc(n.flyer.join("|")) + '" data-title="' + esc(n.t) + '">View flyer ↗</button>' : "";
+  }
+
   function noteHtml(x, k) {
-    var n = x.n;
-    var colour = n.flyer ? "pb-orange" : (COLOUR[n.c] || "pb-yellow");
-    if (n.c === "Partner programs") colour = "pb-pink";
-    var when = "";
-    if (x.s) {
-      when = fmt(x.s);
-      if (n.e && x.e.getTime() !== x.s.getTime()) when += " – " + fmt(x.e);
-    }
+    var n = x.n, img = imageOf(n);
     var tilt = [-1.6, 1.2, -0.6, 1.8, -1.1, 0.7][k % 6];
     var cta = n.link
       ? '<a class="pb-cta" href="' + esc(n.link) + '" target="_blank" rel="noopener">Register / find out more →</a>'
-      : '<a class="pb-cta" href="' + esc(mailto(n.t)) + '">Find out more →</a>';
-    var flyer = "";
-    if (n.flyer) {
-      flyer = '<button type="button" class="pb-flyer" data-imgs="' + esc(n.flyer.join("|")) + '" data-title="' + esc(n.t) + '">' +
-        '<img src="' + esc(FLYERS + n.flyer[0]) + '" alt="" loading="lazy"><span>View flyer ⤢</span></button>';
+      : '<button type="button" class="pb-cta pb-more" data-i="' + x.i + '" aria-haspopup="dialog">Find out more →</button>';
+    var media = "";
+    if (img) {
+      var pic = '<img src="' + esc(img.src) + '" alt="' + esc(n.alt || n.t) + '" loading="lazy" width="400" height="225">';
+      media = n.flyer
+        ? '<button type="button" class="pb-img' + img.cls + '" data-imgs="' + esc(n.flyer.join("|")) + '" data-title="' + esc(n.t) + '" aria-label="View ' + esc(n.t) + ' flyer">' + pic + "</button>"
+        : '<div class="pb-img' + img.cls + '">' + pic + "</div>";
     }
-    return '<article class="pb-note ' + colour + '" style="--pb-tilt:' + tilt + 'deg">' +
+    return '<article class="pb-note ' + colourOf(n) + '" style="--pb-tilt:' + tilt + 'deg">' +
       '<span class="pb-tag">' + esc(n.c) + "</span>" +
       "<h3>" + esc(n.t) + "</h3>" +
       (n.by ? '<div class="pb-by">' + esc(n.by) + "</div>" : "") +
-      (when ? '<div class="pb-when">' + esc(when) + "</div>" : "") +
-      (n.tbc ? '<div class="pb-tbc">' + esc(n.tbc) + "</div>" : "") +
-      (n.time ? '<div class="pb-where">🕗 ' + esc(n.time) + "</div>" : "") +
-      (n.loc ? '<div class="pb-where">📍 ' + esc(n.loc) + "</div>" : "") +
-      flyer +
+      datesHtml(x) + media + flyerBtn(n) +
       (n.d ? '<p class="pb-desc">' + esc(n.d) + "</p>" : "") +
       cta + "</article>";
   }
 
+  /* Event detail panel (opens beside the card, so it also works inside a tall iframe) */
+  function detailHtml(x) {
+    var n = x.n, img = imageOf(n), rows = "";
+    rows += "<dt>Status</dt><dd>" + esc(statusOf(n)) + "</dd>";
+    if (n.who) rows += "<dt>Who it's for</dt><dd>" + esc(n.who) + "</dd>";
+    if (n.by) rows += "<dt>Presented by</dt><dd>" + esc(n.by) + "</dd>";
+    var links = "";
+    if (n.regUrl) links += '<a class="pb-btn pb-btn-main" href="' + esc(n.regUrl) + '" target="_blank" rel="noopener">Register ↗</a>';
+    if (n.link) links += '<a class="pb-btn pb-btn-main" href="' + esc(n.link) + '" target="_blank" rel="noopener">Register / find out more ↗</a>';
+    if (n.infoUrl) links += '<a class="pb-btn" href="' + esc(n.infoUrl) + '" target="_blank" rel="noopener">More information ↗</a>';
+    return '<div class="pb-detail ' + colourOf(n) + '" role="dialog" aria-modal="true" aria-labelledby="btsPbDetailTitle">' +
+      '<button type="button" class="pb-detail-close" aria-label="Close event details">×</button>' +
+      (img ? '<div class="pb-img' + img.cls + '"><img src="' + esc(img.src) + '" alt="' + esc(n.alt || n.t) + '" width="400" height="225"></div>' : "") +
+      '<span class="pb-tag">' + esc(n.c) + "</span>" +
+      '<h3 id="btsPbDetailTitle" tabindex="-1">' + esc(n.t) + "</h3>" +
+      datesHtml(x) +
+      (n.d ? '<p class="pb-desc">' + esc(n.d) + "</p>" : "") +
+      '<dl class="pb-facts">' + rows + "</dl>" +
+      (links ? "" : '<p class="pb-soon">' + (n.flyer ? "See the flyer for full details." : "Further details coming soon.") + "</p>") +
+      '<div class="pb-actions">' + links + flyerBtn(n) +
+      '<a class="pb-btn" href="' + esc(mailto(n.t)) + '">Email us about this event</a></div></div>';
+  }
+
+  var detailWrap = null, detailFrom = null;
+  function closeDetail() {
+    if (!detailWrap) return;
+    detailWrap.parentNode.removeChild(detailWrap);
+    detailWrap = null;
+    inner.style.minHeight = "";
+    if (detailFrom) detailFrom.focus();
+  }
+  function openDetail(i, fromBtn) {
+    closeDetail();
+    var x = notes.filter(function (y) { return y.i === i; })[0];
+    if (!x) return;
+    detailFrom = fromBtn;
+    detailWrap = document.createElement("div");
+    detailWrap.className = "pb-detail-wrap";
+    detailWrap.innerHTML = detailHtml(x);
+    inner.appendChild(detailWrap);
+    var panel = detailWrap.firstChild;
+    var card = fromBtn.closest(".pb-note");
+    var top = card.getBoundingClientRect().top - inner.getBoundingClientRect().top - 10;
+    var maxTop = Math.max(0, inner.scrollHeight - panel.offsetHeight - 20);
+    panel.style.top = Math.max(0, Math.min(top, maxTop)) + "px";
+    inner.style.minHeight = (panel.offsetTop + panel.offsetHeight + 30) + "px";
+    panel.querySelector("h3").focus({ preventScroll: true });
+    var r = panel.getBoundingClientRect();
+    if (!EMBEDDED && (r.top < 0 || r.top > window.innerHeight - 80)) panel.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
   function renderBoard() {
+    closeDetail();
     var list = notes.filter(function (x) {
       if (activeCat !== "All" && x.n.c !== activeCat) return false;
       if (!query) return true;
@@ -405,8 +640,11 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
     if (lastFocus) lastFocus.focus();
   }
   var EMBEDDED = window.self !== window.top; // shown inside another site's iframe
-  board.addEventListener("click", function (e) {
-    var b = e.target.closest(".pb-flyer");
+  inner.addEventListener("click", function (e) {
+    var more = e.target.closest(".pb-more");
+    if (more) { openDetail(+more.getAttribute("data-i"), more); return; }
+    if (e.target.closest(".pb-detail-close") || e.target === detailWrap) { closeDetail(); return; }
+    var b = e.target.closest("[data-imgs]");
     if (!b) return;
     if (EMBEDDED) { // an overlay inside a tall iframe can sit off-screen, so open the flyer in a new tab
       window.open(FLYERS + b.getAttribute("data-imgs").split("|")[0], "_blank", "noopener");
@@ -423,7 +661,10 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
   });
   lbClose.onclick = closeLb;
   lb.addEventListener("click", function (e) { if (e.target === lb || e.target === lbImgs) closeLb(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (lb.classList.contains("open")) closeLb(); else closeDetail();
+  });
 
   renderTools();
   renderBoard();
