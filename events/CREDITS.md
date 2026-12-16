@@ -36,3 +36,8 @@ Free photos from Unsplash (Unsplash License: free to use, no permission needed),
 - game-launch.jpg: https://unsplash.com/photos/-NXNaE9lu6w
 - riverthreads.jpg: https://unsplash.com/photos/AleaXcBfUAE
 - nais-teacher-session.jpg: https://unsplash.com/photos/b9-odQi5oDo
+- leaders-stem-may.jpg: https://unsplash.com/photos/2vLe7yNQ-RA
+- leaders-stem-sep.jpg: https://unsplash.com/photos/NTur2_QKpg0
+- cyber-youth-sep.jpg: https://unsplash.com/photos/C5pXRFEjq3w
+- cyber-youth-oct.jpg: https://unsplash.com/photos/mT7lXZPjk7U
+- cyber-youth-feb.jpg: https://unsplash.com/photos/FnA5pAzqhMM
