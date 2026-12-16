@@ -230,6 +230,11 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
   line-height: 1.2;
 }
 .bts-pb a.pb-btn.pb-btn-main { background: var(--pb-accent); color: #fff !important; }
+.bts-pb .pb-deadline { font-size: 14px; font-weight: 700; color: #8a4b00; }
+.bts-pb .pb-card-actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 8px; }
+.bts-pb .pb-card-actions .pb-cta.pb-cta { margin-top: 0; padding-top: 0; }
+.bts-pb a.pb-btn.pb-book { font-size: 16px; padding: 11px 20px; box-shadow: 0 4px 10px -4px rgba(43, 69, 212, .6); }
+.bts-pb a.pb-btn.pb-book:hover { background: #1f2f8f; border-color: #1f2f8f; }
 .bts-pb .pb-empty { text-align: center; color: var(--pb-muted); font-size: 17px; padding: 40px 10px; }
 
 .bts-pb-lb {
@@ -307,6 +312,8 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
      officialImg: official event image in /flyers/ (replaces the illustration when added)
      flyer: flyer/poster file(s) in /flyers/ (shown on the card, adds "View flyer ↗")
      regUrl: registration link   infoUrl: external information link   (only real, confirmed links)
+     regLabel: register button text   regClose: last day to register (YYYY-MM-DD; the button hides after it)
+     regCloseText: closing line shown on the card   when: date text to show instead of the start/end dates
      link: partner link the card button goes straight to (Neighbourhood Frequencies)
      who: who it's for (only when confirmed)   status: e.g. "Date TBC"   pin: true to show first */
   var AICOP = "A collaborative learning community bringing educators and industry together to explore artificial intelligence, emerging technologies and their practical applications in teaching and learning.";
@@ -327,9 +334,16 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
       link: "https://forms.cloud.microsoft/pages/responsepage.aspx?id=dSJPRy_7Jkuldg19leqIrAyv4_Pkx7BPm4NTdWdQ5W1UMUY2T1lFN1A4TzA0UUxRQ0JBSFM0V0lPSi4u&route=shorturl",
       flyer: ["neighbourhood-frequencies.jpg"], alt: "Neighbourhood Frequencies flyer" },
 
-    { t: "Genius", c: "Tech School", s: "2027-01-18", img: "genius.jpg",
-      alt: "Hands sketching app ideas on paper surrounded by sticky notes",
-      d: "An immersive innovation experience where students tackle real-world challenges, develop creative solutions and bring their ideas to life through design thinking, prototyping and industry mentoring." },
+    { t: "Brimbank Genius 2027", c: "Tech School", s: "2027-02-24", e: "2027-03-04",
+      when: "Wed 24 – Thu 25 Feb and Tue 2 – Thu 4 Mar 2027",
+      time: "9:30am – 3:00pm daily", loc: "Brimbank Tech School, VU Sunshine North Campus",
+      by: "Part of Engineer Her Future · supported by Victoria University",
+      d: "A five-day engineering design challenge for Year 10 girls and young women. Explore aviation-inspired engineering, flight simulation and prototyping with university mentors and industry experts, then compete in the inaugural Brimbank Genius Finals on Girls' Engineering Day (Thu 4 March). No previous engineering experience required.",
+      who: "Year 10 girls and young women. Limited places: 5 schools, 5 students per school.",
+      regUrl: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Q6Mb1ViSpk6ZB0JtjITsEtP1U6q5xMJMi6f0gxpfg8FUNEpSOU9TV0M2WTFTSkJQOU0xMVVaSFVRWS4u",
+      regLabel: "Register your school", regClose: "2027-02-12", regCloseText: "Registrations close Fri 12 Feb 2027, 5:00pm",
+      infoUrl: "https://engineerherfuture.org/",
+      flyer: ["brimbank-genius-2027.jpg"], alt: "Brimbank Genius 2027 flyer: 5 schools, 5 students each, 25 future engineers", pin: true },
     { t: "AI Community of Practice", c: "Teachers", m: "2027-02", tbc: "Feb/Mar 2027 · date TBC", img: "ai-cop-feb.jpg",
       alt: "An educator helping a colleague at a laptop", d: AICOP },
     { t: "Raising a Child in the Digital Age", c: "Families", s: "2027-03-04", img: "raising-mar.jpg",
@@ -337,7 +351,7 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
     { t: "Unreal Summers", c: "Tech School", m: "2027-03", tbc: "5 days in March · dates TBC", img: "unreal-summers.jpg",
       alt: "Two computer monitors showing code and a 3D landscape",
       d: "Step inside the world of game development. Students explore Unreal Engine, 3D environments, interactive storytelling and game design while creating their own digital experiences." },
-    { t: "Girls in Engineering", c: "Tech School", m: "2027-03", tbc: "March 2027 · date TBC", img: "girls-engineering.jpg",
+    { t: "Girls' Engineering Day", c: "Tech School", s: "2027-03-04", note: "World Engineering Day · Brimbank Genius Finals", img: "girls-engineering.jpg",
       alt: "A young woman working with engineering equipment in a lab",
       d: "An inspiring hands-on experience encouraging girls and young women to explore engineering through creative challenges, emerging technologies and connections with industry professionals." },
     { t: "Writers Fest", c: "Tech School", s: "2027-03-12", img: "writers-fest.jpg",
@@ -499,7 +513,13 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
     if (n.c === "Partner programs") return "pb-pink";
     return n.flyer ? "pb-orange" : (COLOUR[n.c] || "pb-yellow");
   }
+  function regOpen(n) {
+    if (!n.regUrl) return false;
+    var close = d8(n.regClose);
+    return !close || today <= close;
+  }
   function whenOf(x) {
+    if (x.n.when) return x.n.when;
     if (!x.s) return "";
     var w = fmt(x.s);
     if (x.n.e && x.e.getTime() !== x.s.getTime()) w += " – " + fmt(x.e);
@@ -513,7 +533,8 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
   }
   function statusOf(n) {
     if (n.status) return n.status;
-    if (n.link || n.regUrl) return "Registrations open";
+    if (n.regUrl) return regOpen(n) ? "Registrations open" : "Registrations closed";
+    if (n.link) return "Registrations open";
     return n.s ? "Scheduled" : "Date TBC";
   }
   function datesHtml(x) {
@@ -522,7 +543,11 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
       (n.tbc ? '<div class="pb-tbc">' + esc(n.tbc) + "</div>" : "") +
       (n.note ? '<div class="pb-where">' + esc(n.note) + "</div>" : "") +
       (n.time ? '<div class="pb-where">🕗 ' + esc(n.time) + "</div>" : "") +
-      (n.loc ? '<div class="pb-where">📍 ' + esc(n.loc) + "</div>" : "");
+      (n.loc ? '<div class="pb-where">📍 ' + esc(n.loc) + "</div>" : "") +
+      (n.regCloseText && regOpen(n) ? '<div class="pb-deadline">⏰ ' + esc(n.regCloseText) + "</div>" : "");
+  }
+  function regBtn(n, extra) {
+    return regOpen(n) ? '<a class="pb-btn pb-btn-main' + (extra || "") + '" href="' + esc(n.regUrl) + '" target="_blank" rel="noopener">' + esc(n.regLabel || "Register") + " →</a>" : "";
   }
   function flyerBtn(n) {
     return n.flyer ? '<button type="button" class="pb-flyer-link" data-imgs="' + esc(n.flyer.join("|")) + '" data-title="' + esc(n.t) + '">View flyer ↗</button>' : "";
@@ -534,6 +559,7 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
     var cta = n.link
       ? '<a class="pb-cta" href="' + esc(n.link) + '" target="_blank" rel="noopener">Register / find out more →</a>'
       : '<button type="button" class="pb-cta pb-more" data-i="' + x.i + '" aria-haspopup="dialog">Find out more →</button>';
+    if (regOpen(n)) cta = '<div class="pb-card-actions">' + regBtn(n, " pb-book") + cta + "</div>";
     var media = "";
     if (img) {
       var pic = '<img src="' + esc(img.src) + '" alt="' + esc(n.alt || n.t) + '" loading="lazy" width="400" height="225">';
@@ -557,7 +583,7 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
     if (n.who) rows += "<dt>Who it's for</dt><dd>" + esc(n.who) + "</dd>";
     if (n.by) rows += "<dt>Presented by</dt><dd>" + esc(n.by) + "</dd>";
     var links = "";
-    if (n.regUrl) links += '<a class="pb-btn pb-btn-main" href="' + esc(n.regUrl) + '" target="_blank" rel="noopener">Register ↗</a>';
+    links += regBtn(n);
     if (n.link) links += '<a class="pb-btn pb-btn-main" href="' + esc(n.link) + '" target="_blank" rel="noopener">Register / find out more ↗</a>';
     if (n.infoUrl) links += '<a class="pb-btn" href="' + esc(n.infoUrl) + '" target="_blank" rel="noopener">More information ↗</a>';
     return '<div class="pb-detail ' + colourOf(n) + '" role="dialog" aria-modal="true" aria-labelledby="btsPbDetailTitle">' +
