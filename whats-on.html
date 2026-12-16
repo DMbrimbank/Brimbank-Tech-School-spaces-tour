@@ -314,6 +314,7 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
      regUrl: registration link   infoUrl: external information link   (only real, confirmed links)
      regLabel: register button text   regClose: last day to register (YYYY-MM-DD; the button hides after it)
      regCloseText: closing line shown on the card   when: date text to show instead of the start/end dates
+     alsoIn: other months (YYYY-MM) to show the same card in, for events that run across months
      link: partner link the card button goes straight to (Neighbourhood Frequencies)
      who: who it's for (only when confirmed)   status: e.g. "Date TBC"   pin: true to show first */
   var AICOP = "A collaborative learning community bringing educators and industry together to explore artificial intelligence, emerging technologies and their practical applications in teaching and learning.";
@@ -343,7 +344,8 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
       regUrl: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Q6Mb1ViSpk6ZB0JtjITsEtP1U6q5xMJMi6f0gxpfg8FUNEpSOU9TV0M2WTFTSkJQOU0xMVVaSFVRWS4u",
       regLabel: "Register your school", regClose: "2027-02-12", regCloseText: "Registrations close Fri 12 Feb 2027, 5:00pm",
       infoUrl: "https://engineerherfuture.org/",
-      flyer: ["brimbank-genius-2027.jpg"], alt: "Brimbank Genius 2027 flyer: 5 schools, 5 students each, 25 future engineers", pin: true },
+      flyer: ["brimbank-genius-2027.jpg"], alt: "Brimbank Genius 2027 flyer: 5 schools, 5 students each, 25 future engineers",
+      alsoIn: ["2027-03"] },
     { t: "AI Community of Practice", c: "Teachers", m: "2027-02", tbc: "Feb/Mar 2027 · date TBC", img: "ai-cop-feb.jpg",
       alt: "An educator helping a colleague at a laptop", d: AICOP },
     { t: "Raising a Child in the Digital Age", c: "Families", s: "2027-03-04", img: "raising-mar.jpg",
@@ -470,13 +472,16 @@ section.s_embed_code:has(.bts-pb), .s_embed_code_embedded:has(> .bts-pb) { paddi
       var p = n.m.split("-");
       e = new Date(+p[0], +p[1], 0); // last day of that month
     }
-    return { n: n, i: i, s: s, e: e, month: monthKey };
-  }).filter(function (x) {
+    var main = { n: n, i: i, s: s, e: e, month: monthKey };
+    return [main].concat((n.alsoIn || []).map(function (m) {
+      return { n: n, i: i, s: s, e: e, month: m, sortS: new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 1) };
+    }));
+  }).reduce(function (all, list) { return all.concat(list); }, []).filter(function (x) {
     return x.e >= today; // past events drop off automatically
   }).sort(function (a, b) {
     if (!!a.n.pin !== !!b.n.pin) return a.n.pin ? -1 : 1;
     if (a.month !== b.month) return a.month < b.month ? -1 : 1;
-    var as = a.s ? a.s.getTime() : Infinity, bs = b.s ? b.s.getTime() : Infinity;
+    var as = (a.sortS || a.s) ? (a.sortS || a.s).getTime() : Infinity, bs = (b.sortS || b.s) ? (b.sortS || b.s).getTime() : Infinity;
     return as - bs || a.i - b.i;
   });
 
